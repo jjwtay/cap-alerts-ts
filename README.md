@@ -10,7 +10,14 @@ Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
 | [`@cap-alerts-ts/feed`](packages/feed)           | Reads the feeds in which agencies list alerts |
 | [`@cap-alerts-ts/geojson`](packages/geojson)     | Converts the areas of alerts to GeoJSON       |
 | [`@cap-alerts-ts/lifecycle`](packages/lifecycle) | Tells which alerts are in force               |
+| [`@cap-alerts-ts/symbols`](packages/symbols)     | Styles of areas, as plain data for any map    |
 | [`@cap-alerts-ts/cap12`](packages/cap12)         | Types for CAP 1.2                             |
+
+```ts
+const alerts = documents.map((xml) => parseAlert(xml, domParserAdapter));
+const { features } = alertsToGeoJson(alertsInForce(alerts, new Date()), { languages: ["en"] });
+const styles = features.map(({ properties }) => alertStyle(properties));
+```
 
 ## Development
 

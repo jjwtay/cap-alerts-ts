@@ -9,6 +9,7 @@ This repository houses the `@cap-alerts-ts` packages: typed public alerts in the
 - **`@cap-alerts-ts/geojson`** (`packages/geojson`): areas as features. Hand-written. `circle.ts`, `polygons.ts`, `crossing.ts` and `unwrapped.ts` are copies from `@avwx-ts/geojson`: change both.
 - **`@cap-alerts-ts/feed`** (`packages/feed`): lists of alerts, as Atom and RSS. Hand-written.
 - **`@cap-alerts-ts/lifecycle`** (`packages/lifecycle`): which alerts are in force. Hand-written.
+- **`@cap-alerts-ts/symbols`** (`packages/symbols`): styles of areas. Hand-written. `AreaStyle` is the same as in `@avwx-ts/symbols`: change both.
 
 ## Tech Stack & Tooling
 

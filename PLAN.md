@@ -22,7 +22,7 @@ The npm scope is `@cap-alerts-ts`.
 | `@cap-alerts-ts/geojson`   | Areas as features: polygons, circles, and codes through a lookup         | Hand-written   |
 | `@cap-alerts-ts/feed`      | Lists of alerts, as Atom and RSS: links, or whole alerts                 | Hand-written   |
 | `@cap-alerts-ts/lifecycle` | Which alerts are in force at a time, from updates, cancellations, expiry | Hand-written   |
-| `@cap-alerts-ts/symbols`   | Styles of areas by severity, urgency and certainty, as plain data        | Hand-written   |
+| `@cap-alerts-ts/symbols`   | Styles of areas by severity and certainty, as plain data                 | Hand-written   |
 
 ## What there is already
 
@@ -84,6 +84,14 @@ Measured with the 5,993 newest alerts of the National Weather Service, of three 
 - **The first link of 49 of 54 feeds led to an alert.** Guyana and Jamaica have a placeholder that leads to the feed itself, GDACS a web page, and two servers did not answer.
 - **Bundle size,** gzipped: 6.8 kB with `parser`, which it needs for alerts in a feed.
 
+### Styles
+
+- **`Possible` is what the National Weather Service gives to watches,** and only to those. So areas that are only possible have dashes.
+- **The urgency is only in the label.** Agencies do not mean the same by it: most warnings of MeteoAlarm are `Future`, and those of the United States `Expected`.
+- **Agencies give their color in four ways:** the level of MeteoAlarm, a color such as `#FFFE00` in Brazil and in Trinidad and Tobago, and words in Canada and Spain.
+- **Cancellations keep the color of the warning,** and Botswana has a test of an extreme alert. So what is no warning is gray, whatever its color or severity.
+- **Bundle size,** gzipped: 1 kB.
+
 ## Order
 
 1. **Alerts and areas, 0.1.0** (done, not released)**:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
@@ -92,7 +100,7 @@ Measured with the 5,993 newest alerts of the National Weather Service, of three 
    - Done when it agrees with the list of alerts in force of the National Weather Service.
 3. **Feeds, 0.3.0** (done, not released)**:** `feed`.
    - Done when the feeds of the sample are read, with the link or the alert of each entry.
-4. **Styles, 0.4.0:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
+4. **Styles, 0.4.0** (done, not released)**:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
 
 Nothing is released until all of the new libraries are done.
 

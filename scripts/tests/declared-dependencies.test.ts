@@ -39,6 +39,7 @@ describe("the packages", () => {
       "@cap-alerts-ts/geojson",
       "@cap-alerts-ts/lifecycle",
       "@cap-alerts-ts/parser",
+      "@cap-alerts-ts/symbols",
     ]);
   });
 

@@ -15,6 +15,9 @@
     },
     {
       "path": "packages/feed/tsconfig.build.json"
+    },
+    {
+      "path": "packages/symbols/tsconfig.build.json"
     }
   ]
 }
