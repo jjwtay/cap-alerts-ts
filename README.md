@@ -26,7 +26,7 @@ Needs Node.js 24.
 ```sh
 npm install
 npm run generate    # types from the schema, then the parser from the types
-npm run check       # generated code, formatting, lint, types, tests and build
+npm run check       # generated code, formatting, lint, types, tests, build and documentation
 npm run check:live  # reads alerts that are in force now, and compares which they are
 ```
 

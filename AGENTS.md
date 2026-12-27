@@ -37,6 +37,14 @@ This repository houses the `@cap-alerts-ts` packages: typed public alerts in the
 - **No Fetching and No Map Libraries.**
 - **Fixtures:** Write them, or use documents of the National Weather Service, which are in the public domain.
 
+## Documentation
+
+The site in `docs/` (VitePress) is not online yet: no workflow publishes it. `npm run docs:dev` shows it.
+
+- **The API Reference Is Generated** from the doc comments into `docs/api/`, with a page for each package. An export without one fails `npm run docs:api`. A new package is added to `docs/scripts/api/packages.ts`.
+- **Package Pages Are READMEs:** `docs/packages/*.md` include them. Guides are in `docs/guide/`.
+- **The Page About the Styles** shows what `@cap-alerts-ts/symbols` gives for the alerts in `docs/guide/gallery.ts`.
+
 ## Strict Test-Driven Development (TDD) Workflow
 
 Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** cycle: a failing test first, that fails for the right reason, then the least code that makes it pass, then cleaning up. Test behavior through the public API whenever possible. Include type-level assertions (`expectTypeOf`) for generic or complex public types.
@@ -51,6 +59,6 @@ Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** c
 
 ## Definition of Done (Completion Gate)
 
-1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests and build.
+1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests, build and the documentation site.
 2. The `README.md` files are updated to reflect any changes to packages, public APIs, behavior, or examples.
 3. A change that affects a published package has a changeset: run `npm run changeset`.
