@@ -66,11 +66,22 @@ On December 27, 2026. The register of the WMO has 140 official sources of alerts
 - **GDACS writes several polygons in one,** with brackets in the numbers, in 115 of 1,421 areas. Where one ends cannot be told, so these are reported and have no shape.
 - **Bundle size,** gzipped: 6 kB for `parser`, and 2.5 kB for `geojson`.
 
+### In force
+
+Measured with the 5,993 newest alerts of the National Weather Service, of three days, against the 552 that it listed as in force at that moment:
+
+- **The result is the same list,** in any order of the alerts. Only the one test in the list is left out, as it should be. It takes a tenth of a second.
+- **With `expires` as the end, 97 alerts in force would be missing.** The end of the event is in the parameter `eventEndingTime`. The agency of Czechia has it too.
+- **With `references` alone, 45 alerts would be too many.** Those that had expired when the next message came are in the parameter `expiredReferences`.
+- **The all clears of Macao have a reference to themselves,** and no end. So no message replaces itself, and an all clear is over.
+- **The three alerts of Hong Kong in the sample have no end.** They are in force until they are replaced.
+- **Bundle size,** gzipped: 0.9 kB.
+
 ## Order
 
 1. **Alerts and areas, 0.1.0** (done, not released)**:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
    - Done when alerts of real sources are read with nothing left out and written back the same, and each area is a feature or is reported as one without a shape.
-2. **In force, 0.2.0:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
+2. **In force, 0.2.0** (done, not released)**:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
    - Done when it agrees with the list of alerts in force of the National Weather Service.
 3. **Feeds, 0.3.0:** `feed`.
    - Done when the feeds of the sample are read, with the link or the alert of each entry.

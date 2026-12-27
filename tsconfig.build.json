@@ -9,6 +9,9 @@
     },
     {
       "path": "packages/geojson/tsconfig.build.json"
+    },
+    {
+      "path": "packages/lifecycle/tsconfig.build.json"
     }
   ]
 }

@@ -1,6 +1,7 @@
 /**
  * Reads alerts that are in force now from public agencies, and fails when something in them is not read,
- * is not the same after writing it, or when an area with a shape does not become one.
+ * is not the same after writing it, when an area with a shape does not become one, or when the alerts in force are not those that the
+ * National Weather Service lists.
  *
  * It is not a part of `npm run check`, so that an agency being down never blocks a change. Run it with
  * `npm run check:live`, which builds the packages first.
@@ -11,6 +12,8 @@ import { isDeepStrictEqual } from "node:util";
 import { alertsToGeoJson } from "@cap-alerts-ts/geojson";
 import { buildAlert, parseAlert } from "@cap-alerts-ts/parser";
 import { saxAdapter } from "@xmlez/adapter-sax";
+
+import { compareNow } from "./check-live/weather-service.ts";
 
 /** Feeds of agencies that write CAP in their own way. */
 const FEEDS = [
@@ -89,7 +92,24 @@ async function check(name: string, feed: string): Promise<boolean> {
   }
 }
 
-const results = await Promise.all(FEEDS.map(([name, feed]) => check(name, feed)));
+async function checkInForce(): Promise<boolean> {
+  try {
+    const { compared, missing, extra } = await compareNow(get);
+    console.log(`In force: ${compared} compared, ${missing.length} missing, ${extra.length} extra`);
+    for (const id of [...missing, ...extra].slice(0, SHOWN)) {
+      console.log(`  ${id}`);
+    }
+    return compared > 0 && missing.length + extra.length === 0;
+  } catch (error) {
+    console.log(`In force: ${error instanceof Error ? error.message : String(error)}`);
+    return false;
+  }
+}
+
+const results = await Promise.all([
+  ...FEEDS.map(([name, feed]) => check(name, feed)),
+  checkInForce(),
+]);
 if (results.includes(false)) {
   process.exitCode = 1;
 }
