@@ -7,6 +7,7 @@ This repository houses the `@cap-alerts-ts` packages: typed public alerts in the
 - **`@cap-alerts-ts/cap12`** (`packages/cap12`): types for CAP 1.2. Generated, types only.
 - **`@cap-alerts-ts/parser`** (`packages/parser`): parses and builds alerts. Generated core, hand-written API.
 - **`@cap-alerts-ts/geojson`** (`packages/geojson`): areas as features. Hand-written. `circle.ts`, `polygons.ts`, `crossing.ts` and `unwrapped.ts` are copies from `@avwx-ts/geojson`: change both.
+- **`@cap-alerts-ts/feed`** (`packages/feed`): lists of alerts, as Atom and RSS. Hand-written.
 - **`@cap-alerts-ts/lifecycle`** (`packages/lifecycle`): which alerts are in force. Hand-written.
 
 ## Tech Stack & Tooling
@@ -31,7 +32,7 @@ This repository houses the `@cap-alerts-ts` packages: typed public alerts in the
 - **Never Show a Test as Real:** Whatever chooses alerts for people leaves out those that are not `Actual`, unless it is asked for them.
 - **Latitude Comes First** in CAP, and longitude in GeoJSON. Radii are in kilometers, heights in feet.
 - **No Shapes of Areas:** They come from the application, through `shapeOf`.
-- **Check With Real Alerts:** `npm run check:live` reads alerts of agencies that write CAP in different ways, and compares the alerts in force with the list of the National Weather Service. Run it after each change to `lifecycle`. It is not a part of `npm run check`.
+- **Check With Real Alerts:** `npm run check:live` reads alerts of agencies that write CAP in different ways, and compares the alerts in force with the list of the National Weather Service, without its tests and all clears. Run it after each change to `lifecycle`. It is not a part of `npm run check`.
 - **No Fetching and No Map Libraries.**
 - **Fixtures:** Write them, or use documents of the National Weather Service, which are in the public domain.
 

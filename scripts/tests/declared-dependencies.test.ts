@@ -35,6 +35,7 @@ describe("the packages", () => {
   it("are found", () => {
     expect(packages.map(({ manifest }) => manifest.name)).toEqual([
       "@cap-alerts-ts/cap12",
+      "@cap-alerts-ts/feed",
       "@cap-alerts-ts/geojson",
       "@cap-alerts-ts/lifecycle",
       "@cap-alerts-ts/parser",

@@ -70,12 +70,19 @@ On December 27, 2026. The register of the WMO has 140 official sources of alerts
 
 Measured with the 5,993 newest alerts of the National Weather Service, of three days, against the 552 that it listed as in force at that moment:
 
-- **The result is the same list,** in any order of the alerts. Only the one test in the list is left out, as it should be. It takes a tenth of a second.
+- **The result is the same list,** in any order of the alerts. Only the one test in the list is left out, as it should be. Later the list also had two all clears, "The High Surf Advisory has been cancelled", which it has until they expire some minutes later. Those are left out too. It takes a tenth of a second.
 - **With `expires` as the end, 97 alerts in force would be missing.** The end of the event is in the parameter `eventEndingTime`. The agency of Czechia has it too.
 - **With `references` alone, 45 alerts would be too many.** Those that had expired when the next message came are in the parameter `expiredReferences`.
 - **The all clears of Macao have a reference to themselves,** and no end. So no message replaces itself, and an all clear is over.
 - **The three alerts of Hong Kong in the sample have no end.** They are in force until they are replaced.
 - **Bundle size,** gzipped: 0.9 kB.
+
+### Reading feeds
+
+- **81 feeds of the register and that of GDACS are read,** with 5,688 entries. 28 have none, since nothing is in force there. Each link is the same as with another reader. The other two answers were a web page and an empty document.
+- **The 5,495 entries of the register lead to 4,732 alerts,** since MeteoAlarm has an entry for each area.
+- **The first link of 49 of 54 feeds led to an alert.** Guyana and Jamaica have a placeholder that leads to the feed itself, GDACS a web page, and two servers did not answer.
+- **Bundle size,** gzipped: 6.8 kB with `parser`, which it needs for alerts in a feed.
 
 ## Order
 
@@ -83,7 +90,7 @@ Measured with the 5,993 newest alerts of the National Weather Service, of three 
    - Done when alerts of real sources are read with nothing left out and written back the same, and each area is a feature or is reported as one without a shape.
 2. **In force, 0.2.0** (done, not released)**:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
    - Done when it agrees with the list of alerts in force of the National Weather Service.
-3. **Feeds, 0.3.0:** `feed`.
+3. **Feeds, 0.3.0** (done, not released)**:** `feed`.
    - Done when the feeds of the sample are read, with the link or the alert of each entry.
 4. **Styles, 0.4.0:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
 

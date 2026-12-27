@@ -1,0 +1,53 @@
+{
+  "name": "@cap-alerts-ts/feed",
+  "version": "0.0.0",
+  "description": "Reads the Atom and RSS feeds in which agencies list their alerts of the Common Alerting Protocol (CAP) 1.2.",
+  "keywords": [
+    "alerts",
+    "atom",
+    "cap",
+    "common-alerting-protocol",
+    "feed",
+    "rss",
+    "typescript",
+    "warnings"
+  ],
+  "bugs": "https://github.com/jjwtay/cap-alerts-ts/issues",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jjwtay/cap-alerts-ts.git",
+    "directory": "packages/feed"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "@cap-alerts-ts/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "prepack": "node ../../scripts/source-condition.ts strip",
+    "postpack": "node ../../scripts/source-condition.ts restore"
+  },
+  "dependencies": {
+    "@cap-alerts-ts/cap12": "0.0.0",
+    "@cap-alerts-ts/parser": "0.0.0",
+    "@xmlez/adapter": ">=0.19.0 <1.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

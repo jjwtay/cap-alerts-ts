@@ -4,12 +4,13 @@ Typed libraries for public alerts in the Common Alerting Protocol (CAP) 1.2, suc
 
 Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
 
-| Package                                          | What it is                              |
-| ------------------------------------------------ | --------------------------------------- |
-| [`@cap-alerts-ts/parser`](packages/parser)       | Parses and builds alerts                |
-| [`@cap-alerts-ts/geojson`](packages/geojson)     | Converts the areas of alerts to GeoJSON |
-| [`@cap-alerts-ts/lifecycle`](packages/lifecycle) | Tells which alerts are in force         |
-| [`@cap-alerts-ts/cap12`](packages/cap12)         | Types for CAP 1.2                       |
+| Package                                          | What it is                                    |
+| ------------------------------------------------ | --------------------------------------------- |
+| [`@cap-alerts-ts/parser`](packages/parser)       | Parses and builds alerts                      |
+| [`@cap-alerts-ts/feed`](packages/feed)           | Reads the feeds in which agencies list alerts |
+| [`@cap-alerts-ts/geojson`](packages/geojson)     | Converts the areas of alerts to GeoJSON       |
+| [`@cap-alerts-ts/lifecycle`](packages/lifecycle) | Tells which alerts are in force               |
+| [`@cap-alerts-ts/cap12`](packages/cap12)         | Types for CAP 1.2                             |
 
 ## Development
 

@@ -1,5 +1,5 @@
 /**
- * Reads alerts that are in force now from public agencies, and fails when something in them is not read,
+ * Reads alerts that are in force now from public agencies, and fails when something in them or in the feed is not read,
  * is not the same after writing it, when an area with a shape does not become one, or when the alerts in force are not those that the
  * National Weather Service lists.
  *
@@ -9,6 +9,7 @@
 import process from "node:process";
 import { isDeepStrictEqual } from "node:util";
 
+import { parseFeed } from "@cap-alerts-ts/feed";
 import { alertsToGeoJson } from "@cap-alerts-ts/geojson";
 import { buildAlert, parseAlert } from "@cap-alerts-ts/parser";
 import { saxAdapter } from "@xmlez/adapter-sax";
@@ -37,22 +38,14 @@ async function get(url: string, accept: string): Promise<string> {
   return response.text();
 }
 
-/** The links to alerts in a feed. `@cap-alerts-ts/feed` is to do this. */
-function linksIn(feed: string): readonly string[] {
-  if (!/<(?:feed|rss)\b/.test(feed)) {
-    throw new Error("the answer is not a feed");
-  }
-  const entries = feed.split(/<(?:entry|item)\b/).slice(1);
-  const links = entries.flatMap((entry) => {
-    const typed = /<link\b(?=[^>]*application\/cap\+xml)[^>]*href="([^"]+)"/.exec(entry);
-    const link = typed ?? /href="([^"]+\.cap)"/.exec(entry) ?? /<link>\s*([^<\s]+)/.exec(entry);
-    return link?.[1] === undefined ? [] : [link[1].replaceAll("&amp;", "&")];
+/** The links to alerts in a feed, and what is wrong with the feed. */
+function linksIn(xml: string) {
+  const problems: string[] = [];
+  const { entries } = parseFeed(xml, saxAdapter, {
+    onReport: ({ path, message }) => problems.push(`${path}: ${message}`),
   });
-  // A feed can be empty when nothing is in force.
-  if (entries.length > 0 && links.length === 0) {
-    throw new Error(`no links in ${entries.length} entries`);
-  }
-  return [...new Set(links)].slice(0, MOST);
+  const links = new Set(entries.flatMap(({ link }) => link ?? []));
+  return { links: [...links].slice(0, MOST), problems };
 }
 
 /** What is wrong with the alert at `url`. */
@@ -79,8 +72,8 @@ async function problemsOf(url: string): Promise<readonly string[]> {
 
 async function check(name: string, feed: string): Promise<boolean> {
   try {
-    const links = linksIn(await get(feed, "application/atom+xml, */*;q=0.1"));
-    const problems = (await Promise.all(links.map(problemsOf))).flat();
+    const { links, problems: inFeed } = linksIn(await get(feed, "application/atom+xml, */*;q=0.1"));
+    const problems = [...inFeed, ...(await Promise.all(links.map(problemsOf))).flat()];
     console.log(`${name}: ${links.length} alerts, ${problems.length} problems`);
     for (const problem of problems.slice(0, SHOWN)) {
       console.log(`  ${problem}`);
