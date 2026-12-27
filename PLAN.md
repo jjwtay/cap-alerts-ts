@@ -1,0 +1,84 @@
+# Plan
+
+Typed CAP for TypeScript. Started from the [roadmap of wms-ts](https://github.com/jjwtay/wms-ts/blob/main/ROADMAP.md) on December 27, 2026. The open decisions are at the end.
+
+## Scope
+
+Supporting libraries for an application that comes later: what an alert says, which alerts are in force, where they are, and how to draw their areas.
+
+- **CAP 1.2.** Older versions are not planned: every alert that was looked at has 1.2.
+- **No fetching and no map libraries.** An application gets the documents, and draws the areas.
+- **No shapes of areas.** Many alerts only have a code for their area. The shapes belong to the agencies, are large and change, so the application gives a function that looks them up.
+- **Signatures are kept, and not checked.**
+
+## Packages
+
+The npm scope is `@cap-alerts-ts`.
+
+| Package                    | What it is                                                               | Source         |
+| -------------------------- | ------------------------------------------------------------------------ | -------------- |
+| `@cap-alerts-ts/cap12`     | Types for CAP 1.2                                                        | Generated      |
+| `@cap-alerts-ts/parser`    | Parses and builds alerts                                                 | Generated core |
+| `@cap-alerts-ts/geojson`   | Areas as features: polygons, circles, and codes through a lookup         | Hand-written   |
+| `@cap-alerts-ts/feed`      | Lists of alerts, as Atom and RSS: links, or whole alerts                 | Hand-written   |
+| `@cap-alerts-ts/lifecycle` | Which alerts are in force at a time, from updates, cancellations, expiry | Hand-written   |
+| `@cap-alerts-ts/symbols`   | Styles of areas by severity, urgency and certainty, as plain data        | Hand-written   |
+
+## What there is already
+
+Looked at on December 27, 2026.
+
+| Library                  | What it has                                | What is different here                                                                                                                       |
+| ------------------------ | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `@dec112/cap-ts` 0.3.3   | Reads and writes CAP 1.2, and has builders | It failed on 24 of 140 real alerts: all that write a prefix, as `<cap:alert>`. A value it does not know throws. No feeds, areas or lifecycle |
+| `@opengeoweb/cap` 21.4.1 | Components of React that show warnings     | An application on OpenLayers, React and Redux. It takes alerts that a server has made ready                                                  |
+
+## What was measured
+
+On December 27, 2026. The register of the WMO has 140 official sources of alerts. 53 of their feeds answered with alerts in them, and up to 3 of each were taken: **140 alerts from 50 sources.**
+
+### Generating
+
+`xmlez` 0.19 generates the types (104 lines) and a parser (53 kB) without a warning. **It read all 140 alerts, with nothing left out.** 131 of them are valid. The other 9, from Estonia, Ireland and Sweden, have elements in another order, which the parser does not mind.
+
+### Alerts
+
+- **Areas:** of the 50 sources, 29 have polygons, 22 have areas with only a code, and 1 has circles. A polygon had up to 3,957 points.
+- **Codes are of many kinds:** `EMMA_ID` from 18 sources, and `NUTS3`, `SAME`, `UGC` and more.
+- **In the United States, 488 of 553 alerts in force had no shape,** only codes and links to zones.
+- **Languages:** 30 sources have one `info` for each language in an alert. So an alert must not become a feature for each `info`, or it is drawn twice.
+- **Updates are half of it:** of the 553, 275 were updates, which name the alerts that they replace. Of the 140, 6 were cancellations. All references had the three parts that the standard wants.
+- **`expires` is not the end of the event.** It is when the message is out of date. The National Weather Service gives the end apart, for 508 of the 553. Two sources have alerts without `expires`.
+- **Tests are in the same feeds:** 5 of the 140 have the status `Test`. They must never be shown as real ones.
+- **Colors:** 25 sources, most of them of MeteoAlarm, give their own level, such as `2; yellow; Moderate`. In the sample yellow was always `Moderate`, and orange `Severe`.
+
+### Feeds
+
+- **Atom and RSS are both common:** 32 and 21 of the 53.
+- **What an entry has differs:** the National Weather Service and MeteoAlarm write elements of CAP in it, and GDACS whole alerts. MeteoAlarm writes `message_type` for `msgType`, and has one entry for each area.
+- **Elements in them have no fixed namespace:** `valueName` in a `cap:geocode` is one of Atom.
+
+## Order
+
+1. **Alerts and areas, 0.1.0:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
+   - Done when alerts of real sources are read with nothing left out and written back the same, and each area is a feature or is reported as one without a shape.
+2. **In force, 0.2.0:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
+   - Done when it agrees with the list of alerts in force of the National Weather Service.
+3. **Feeds, 0.3.0:** `feed`.
+   - Done when the feeds of the sample are read, with the link or the alert of each entry.
+4. **Styles, 0.4.0:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
+
+Nothing is released until all of the new libraries are done.
+
+## Decisions
+
+Made on December 27, 2026:
+
+- **The schema of OASIS can be kept here,** unmodified and with its notice, which allows copies.
+- **Fixtures are written by hand,** or are of a source whose license allows it: the National Weather Service is in the public domain, and MeteoAlarm has terms like CC BY 4.0 with more conditions, so it is not used.
+
+Open, with what is suggested:
+
+- [ ] **Which language is used for a feature?** Suggested: the application gives its languages in order; without a match, the first `info`. All of them stay in the alert.
+- [ ] **What is done with tests, exercises and drafts?** Suggested: `lifecycle` leaves them out unless they are asked for.
+- [ ] **Which colors do areas have?** Suggested: yellow, orange and red by severity, with the color of the agency when it gives one, and an option for others.
