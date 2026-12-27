@@ -37,4 +37,4 @@ statesOf(alerts, new Date()); // [{ alert, state: "replaced", by: [update] }, { 
 - **A time without a zone** is the latest one that it can be anywhere, so that no warning ends too early.
 - **A message replaces** the alerts in its `references`, and in the `expiredReferences` of the National Weather Service. It never replaces itself, a newer message, or one with another `status`: a test cannot cancel a real alert.
 
-The result is the same as the National Weather Service's own list of alerts in force, which `npm run check:live` compares.
+The result is the same as the National Weather Service's own list of alerts in force, which `npm run check:live` compares, but for two things that the agency lists too: tests, and for some minutes the message that an event is canceled.

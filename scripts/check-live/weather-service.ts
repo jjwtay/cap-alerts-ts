@@ -70,10 +70,14 @@ function alertOf({ properties }: AlertList["features"][number]): Alert {
 export function differences(active: AlertList, history: AlertList["features"], at: Date) {
   const all = history.map(alertOf).filter(({ sent }) => Date.parse(sent) <= at.getTime());
   const oldest = Math.min(...all.map(({ sent }) => Date.parse(sent)));
-  // The agency also lists tests. Of alerts older than the history, nothing can be told.
+  // The agency also lists tests, and for some minutes the message that an event is canceled. Of alerts
+  // older than the history, nothing can be told.
   const expected = active.features
     .map(({ properties }) => properties)
-    .filter(({ status, sent }) => status === "Actual" && Date.parse(sent) > oldest);
+    .filter(
+      ({ status, response, sent }) =>
+        status === "Actual" && response !== "AllClear" && Date.parse(sent) > oldest,
+    );
   const found = alertsInForce(all, at).filter(({ sent }) => Date.parse(sent) > oldest);
   const [theirs, ours] = [
     new Set(expected.map(({ id }) => id)),
