@@ -1,6 +1,6 @@
 {
   "name": "@cap-alerts-ts/cap12",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TypeScript types for alerts of the Common Alerting Protocol (CAP) 1.2.",
   "keywords": [
     "alerts",

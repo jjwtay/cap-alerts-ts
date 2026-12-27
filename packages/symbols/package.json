@@ -1,6 +1,6 @@
 {
   "name": "@cap-alerts-ts/symbols",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Styles for the areas of alerts of the Common Alerting Protocol (CAP) 1.2, as plain data for any map.",
   "keywords": [
     "alerts",
@@ -42,7 +42,7 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@cap-alerts-ts/cap12": "0.0.0"
+    "@cap-alerts-ts/cap12": "0.1.0"
   },
   "engines": {
     "node": ">=20"

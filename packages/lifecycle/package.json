@@ -1,6 +1,6 @@
 {
   "name": "@cap-alerts-ts/lifecycle",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Tells which alerts of the Common Alerting Protocol (CAP) 1.2 are in force, from updates, cancellations and ends.",
   "keywords": [
     "alerts",
@@ -40,7 +40,7 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@cap-alerts-ts/cap12": "0.0.0"
+    "@cap-alerts-ts/cap12": "0.1.0"
   },
   "engines": {
     "node": ">=20"

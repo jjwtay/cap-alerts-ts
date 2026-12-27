@@ -2,7 +2,7 @@
 
 Typed libraries for public alerts in the Common Alerting Protocol (CAP) 1.2, such as weather warnings: parsing, lists of alerts, which of them are in force, and their areas as GeoJSON. A sibling of [wfs-ts](https://github.com/jjwtay/wfs-ts) and [avwx-ts](https://github.com/jjwtay/avwx-ts).
 
-The [documentation](https://jjwtay.github.io/cap-alerts-ts/) has guides, a gallery of the styles and the API reference. Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
+The [documentation](https://jjwtay.github.io/cap-alerts-ts/) has guides, a gallery of the styles and the API reference. The [plan](PLAN.md) has the scope and what comes next.
 
 | Package                                          | What it is                                    |
 | ------------------------------------------------ | --------------------------------------------- |

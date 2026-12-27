@@ -94,15 +94,15 @@ Measured with the 5,993 newest alerts of the National Weather Service, of three 
 
 ## Order
 
-1. **Alerts and areas, 0.1.0** (done, not released)**:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
+1. **Alerts and areas, 0.1.0** (done)**:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
    - Done when alerts of real sources are read with nothing left out and written back the same, and each area is a feature or is reported as one without a shape.
-2. **In force, 0.2.0** (done, not released)**:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
+2. **In force, 0.2.0** (done)**:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
    - Done when it agrees with the list of alerts in force of the National Weather Service.
-3. **Feeds, 0.3.0** (done, not released)**:** `feed`.
+3. **Feeds, 0.3.0** (done)**:** `feed`.
    - Done when the feeds of the sample are read, with the link or the alert of each entry.
-4. **Styles, 0.4.0** (done, not released)**:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
+4. **Styles, 0.4.0** (done)**:** `symbols`, in the same shape as the `AreaStyle` of `@avwx-ts/symbols`, so that a map needs one function for both.
 
-Nothing is released until all of the new libraries are done.
+All of it was released together, as 0.1.0.
 
 ## Decisions
 

@@ -1,6 +1,6 @@
 {
   "name": "@cap-alerts-ts/feed",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Reads the Atom and RSS feeds in which agencies list their alerts of the Common Alerting Protocol (CAP) 1.2.",
   "keywords": [
     "alerts",
@@ -43,8 +43,8 @@
     "postpack": "node ../../scripts/source-condition.ts restore"
   },
   "dependencies": {
-    "@cap-alerts-ts/cap12": "0.0.0",
-    "@cap-alerts-ts/parser": "0.0.0",
+    "@cap-alerts-ts/cap12": "0.1.0",
+    "@cap-alerts-ts/parser": "0.1.0",
     "@xmlez/adapter": ">=0.19.0 <1.0.0"
   },
   "engines": {
