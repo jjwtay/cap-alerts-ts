@@ -58,9 +58,17 @@ On December 27, 2026. The register of the WMO has 140 official sources of alerts
 - **What an entry has differs:** the National Weather Service and MeteoAlarm write elements of CAP in it, and GDACS whole alerts. MeteoAlarm writes `message_type` for `msgType`, and has one entry for each area.
 - **Elements in them have no fixed namespace:** `valueName` in a `cap:geocode` is one of Atom.
 
+### Reading and converting
+
+- **All 140 alerts are read with nothing reported,** are the same after writing them, and have one language in GeoJSON: 326 areas, of which 200 have no shape. With the 193 alerts of GDACS it takes a third of a second.
+- **The generated parser alone would lose a warning for one wrong word:** it leaves out an `info` whose severity is not one of CAP. None of the sample had this. So small mistakes are mended before, and reported.
+- **In all 85 alerts with several languages,** each of them says the same with the same areas. That is how they are matched.
+- **GDACS writes several polygons in one,** with brackets in the numbers, in 115 of 1,421 areas. Where one ends cannot be told, so these are reported and have no shape.
+- **Bundle size,** gzipped: 6 kB for `parser`, and 2.5 kB for `geojson`.
+
 ## Order
 
-1. **Alerts and areas, 0.1.0:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
+1. **Alerts and areas, 0.1.0** (done, not released)**:** `cap12`, `parser` and `geojson`. Coordinates are latitude first in CAP; circles have a radius in kilometers and become polygons.
    - Done when alerts of real sources are read with nothing left out and written back the same, and each area is a feature or is reported as one without a shape.
 2. **In force, 0.2.0:** `lifecycle`. It takes alerts in any order and a time, and gives those in force, with what replaced or ended the others.
    - Done when it agrees with the list of alerts in force of the National Weather Service.
@@ -77,8 +85,6 @@ Made on December 27, 2026:
 - **The schema of OASIS can be kept here,** unmodified and with its notice, which allows copies.
 - **Fixtures are written by hand,** or are of a source whose license allows it: the National Weather Service is in the public domain, and MeteoAlarm has terms like CC BY 4.0 with more conditions, so it is not used.
 
-Open, with what is suggested:
-
-- [ ] **Which language is used for a feature?** Suggested: the application gives its languages in order; without a match, the first `info`. All of them stay in the alert.
-- [ ] **What is done with tests, exercises and drafts?** Suggested: `lifecycle` leaves them out unless they are asked for.
-- [ ] **Which colors do areas have?** Suggested: yellow, orange and red by severity, with the color of the agency when it gives one, and an option for others.
+- **A feature has the first language that the application wants,** or else the first of the alert.
+- **`lifecycle` leaves out tests, exercises and drafts,** unless they are asked for. `geojson` converts what it is given.
+- **Areas are yellow, orange and red by severity,** with the color of the agency when it gives one, and an option for others.

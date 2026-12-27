@@ -1,0 +1,14 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/cap12/tsconfig.build.json"
+    },
+    {
+      "path": "packages/parser/tsconfig.build.json"
+    },
+    {
+      "path": "packages/geojson/tsconfig.build.json"
+    }
+  ]
+}

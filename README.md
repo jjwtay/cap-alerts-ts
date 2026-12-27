@@ -2,8 +2,27 @@
 
 Typed libraries for public alerts in the Common Alerting Protocol (CAP) 1.2, such as weather warnings: parsing, lists of alerts, which of them are in force, and their areas as GeoJSON. A sibling of [wfs-ts](https://github.com/jjwtay/wfs-ts) and [avwx-ts](https://github.com/jjwtay/avwx-ts).
 
-There is only a [plan](PLAN.md) yet.
+Nothing is released yet. The [plan](PLAN.md) has the scope and what comes next.
+
+| Package                                      | What it is                              |
+| -------------------------------------------- | --------------------------------------- |
+| [`@cap-alerts-ts/parser`](packages/parser)   | Parses and builds alerts                |
+| [`@cap-alerts-ts/geojson`](packages/geojson) | Converts the areas of alerts to GeoJSON |
+| [`@cap-alerts-ts/cap12`](packages/cap12)     | Types for CAP 1.2                       |
+
+## Development
+
+Needs Node.js 24.
+
+```sh
+npm install
+npm run generate    # types from the schema, then the parser from the types
+npm run check       # generated code, formatting, lint, types, tests and build
+npm run check:live  # reads alerts that are in force now
+```
+
+[AGENTS.md](AGENTS.md) has the conventions. Releases are versioned with [changesets](https://github.com/changesets/changesets).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The schema in `schemas/` is of OASIS and keeps its [notice](schemas/README.md).

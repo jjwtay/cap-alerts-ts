@@ -1,0 +1,53 @@
+# AGENTS.md
+
+## Project Overview
+
+This repository houses the `@cap-alerts-ts` packages: typed public alerts in the Common Alerting Protocol (CAP) 1.2. It is the layer that an application is built on. [PLAN.md](PLAN.md) has the scope, the packages and the order. Read it first.
+
+- **`@cap-alerts-ts/cap12`** (`packages/cap12`): types for CAP 1.2. Generated, types only.
+- **`@cap-alerts-ts/parser`** (`packages/parser`): parses and builds alerts. Generated core, hand-written API.
+- **`@cap-alerts-ts/geojson`** (`packages/geojson`): areas as features. Hand-written. `circle.ts`, `polygons.ts`, `crossing.ts` and `unwrapped.ts` are copies from `@avwx-ts/geojson`: change both.
+
+## Tech Stack & Tooling
+
+- **Language:** TypeScript (strict mode enabled)
+- **Linter:** `oxlint`
+- **Formatter:** `oxfmt`
+- **Test Runner:** Vitest, with type-level tests
+- **Bundler / Compiler:** `tsc` (per-package `tsconfig.build.json`)
+- **Code Generation:** `@xmlez/xsd-codegen` (types) and `@xmlez/xml-docs` (parsers), run by `npm run generate`
+
+## Repository Structure
+
+- **All Packages in `packages/*`:** Do not place source packages at the repository root. Each has `src/index.ts`, which only re-exports, `src/internal/` and `tests/`. A new one is added to `tsconfig.build.json` and to the README.
+- **Small Files:** Each file holds a single idea or feature, or a small group of related ones.
+- **Generated Code:** Everything under `packages/*/src/generated/` is generated from schemas and committed. Never edit it by hand. `schemas/` has an unmodified copy of that of OASIS, with its notice. A warning of the generator stops it, unless it is in `knownWarnings` with a reason.
+- **No Circular Dependencies:** Neither within a package nor between packages.
+
+## CAP Conventions
+
+- **Never Lose a Warning:** A small mistake is mended or left out alone, and reported. An area without a shape is still a feature. What decides whether an alert is real, its `status`, is never guessed.
+- **Never Show a Test as Real:** Whatever chooses alerts for people leaves out those that are not `Actual`, unless it is asked for them.
+- **Latitude Comes First** in CAP, and longitude in GeoJSON. Radii are in kilometers, heights in feet.
+- **No Shapes of Areas:** They come from the application, through `shapeOf`.
+- **Check With Real Alerts:** `npm run check:live` reads alerts of agencies that write CAP in different ways. It is not a part of `npm run check`.
+- **No Fetching and No Map Libraries.**
+- **Fixtures:** Write them, or use documents of the National Weather Service, which are in the public domain.
+
+## Strict Test-Driven Development (TDD) Workflow
+
+Every feature, bug fix, or refactor **must** follow the **Red-Green-Refactor** cycle: a failing test first, that fails for the right reason, then the least code that makes it pass, then cleaning up. Test behavior through the public API whenever possible. Include type-level assertions (`expectTypeOf`) for generic or complex public types.
+
+## Coding Conventions
+
+- **Strict TypeScript:** Never use `any`, `@ts-ignore`, or `@ts-expect-error` without an explicit, documented justification. Prefer `unknown` and type guards over `as`.
+- **Explicit Exports:** Explicitly type all exported functions, classes, and constants, with a TSDoc comment on each public one.
+- **Immutability:** Prefer `readonly` properties, `as const`, and pure functions where practical.
+- **Dependency Hygiene:** Shared tooling is in the root `package.json`. Do not add runtime dependencies unless explicitly requested.
+- **No Inline Suppressions:** Do not disable rules of `oxlint` in comments. Fix the code instead.
+
+## Definition of Done (Completion Gate)
+
+1. `npm run check` passes: `oxfmt --check`, `oxlint` without warnings, type-checking, tests and build.
+2. The `README.md` files are updated to reflect any changes to packages, public APIs, behavior, or examples.
+3. A change that affects a published package has a changeset: run `npm run changeset`.
