@@ -8,12 +8,21 @@ import { nav, sidebar } from "./navigation.ts";
 /** The site is served from `https://<owner>.github.io/cap-alerts-ts/`; set DOCS_BASE to serve it elsewhere. */
 const base = process.env["DOCS_BASE"] ?? "/cap-alerts-ts/";
 
+/** The published site. Link previews need the absolute URL of their image. */
+const SITE = "https://jjwtay.github.io/cap-alerts-ts/";
+
 export default defineConfig({
   title: "cap-alerts-ts",
   titleTemplate: ":title · cap-alerts-ts",
   description:
     "Public alerts in the Common Alerting Protocol (CAP) for TypeScript: parsing, feeds, which alerts are in force, GeoJSON and styles.",
   base,
+  head: [
+    // `base` is not added to the links in `head`.
+    ["link", { rel: "icon", type: "image/svg+xml", href: `${base}logo.svg` }],
+    ["meta", { property: "og:image", content: `${SITE}social.png` }],
+    ["meta", { name: "twitter:card", content: "summary_large_image" }],
+  ],
   cleanUrls: true,
   // The guide runs the sources of the packages, so it needs no build.
   vite: {
@@ -43,6 +52,10 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    // Switched by the theme of the site itself, not that of the system.
+    logo: { light: "/logo-wordmark.svg", dark: "/logo-wordmark-dark.svg", alt: "cap-alerts-ts" },
+    // The wordmark has the name, so the title is not repeated next to it.
+    siteTitle: false,
     nav,
     sidebar,
     outline: { level: [2, 3] },

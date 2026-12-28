@@ -1,4 +1,8 @@
-# cap-alerts-ts
+<h1 align="center">
+  <!-- One image with its own background: GitHub picks <picture> sources by the
+       color scheme of the system, which can differ from the GitHub theme. -->
+  <img src="docs/public/logo-banner.svg" alt="cap-alerts-ts" height="120">
+</h1>
 
 Typed libraries for public alerts in the Common Alerting Protocol (CAP) 1.2, such as weather warnings: parsing, lists of alerts, which of them are in force, and their areas as GeoJSON. A sibling of [wfs-ts](https://github.com/jjwtay/wfs-ts) and [avwx-ts](https://github.com/jjwtay/avwx-ts).
 

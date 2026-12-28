@@ -5,6 +5,9 @@ hero:
   name: cap-alerts-ts
   text: Public alerts for TypeScript
   tagline: Read warnings in the Common Alerting Protocol, find out which are in force, and put them on a map.
+  image:
+    src: /logo.svg
+    alt: The logo of cap-alerts-ts, a letter C around an exclamation mark
   actions:
     - theme: brand
       text: Get started

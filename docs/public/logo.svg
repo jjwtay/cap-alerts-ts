@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="cap-alerts-ts">
+  <title>cap-alerts-ts</title>
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <g>
+    <rect width="64" height="64" rx="15" fill="url(#tile)"/>
+    <path d="M46.5 20A19 19 0 1 0 46.5 44M32 23V32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="32" cy="42" r="4.2" fill="#FBBF24"/>
+  </g>
+</svg>
